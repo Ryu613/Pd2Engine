@@ -39,12 +39,15 @@ void Vk1Device::init() {
   VkPhysicalDeviceVulkan12Features enabledVk12Features{
       .sType = VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_VULKAN_1_2_FEATURES,
       .pNext = &enableVk11Features,
-      .descriptorIndexing = true,                         // descriptor indexing
-      .shaderSampledImageArrayNonUniformIndexing = true,  // descriptor indexing
-      .descriptorBindingPartiallyBound = true,            // descriptor indexing
-      .descriptorBindingVariableDescriptorCount = true,   // descriptor indexing
-      .runtimeDescriptorArray = true,                     // descriptor indexing
-      .bufferDeviceAddress = true,                        // BDA
+      .descriptorIndexing = true,                             // descriptor indexing
+      .shaderSampledImageArrayNonUniformIndexing = true,      // descriptor indexing
+      .descriptorBindingUniformBufferUpdateAfterBind = true,  // descriptor indexing
+      .descriptorBindingStorageBufferUpdateAfterBind = true,  // descriptor indexing
+      .descriptorBindingUpdateUnusedWhilePending = true,      // descriptor indexing
+      .descriptorBindingPartiallyBound = true,                // descriptor indexing
+      .descriptorBindingVariableDescriptorCount = true,       // descriptor indexing
+      .runtimeDescriptorArray = true,                         // descriptor indexing
+      .bufferDeviceAddress = true,                            // BDA
 
   };
   VkPhysicalDeviceVulkan13Features enabledVk13Features{

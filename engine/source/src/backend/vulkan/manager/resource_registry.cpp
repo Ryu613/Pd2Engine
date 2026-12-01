@@ -72,26 +72,25 @@ pd::HwBindingLayoutHandle ResourceRegistry::createBindingLayout(const pd::Bindin
       .bindingCount = static_cast<uint32_t>(bindings.size()),
       .pBindings = bindings.data(),
   };
-
+  VkDescriptorSetLayoutBindingFlagsCreateInfo nextInfo{
+      .sType = VK_STRUCTURE_TYPE_DESCRIPTOR_SET_LAYOUT_BINDING_FLAGS_CREATE_INFO,
+  };
+  std::vector<VkDescriptorBindingFlags> bindingFlags;
+  // only support bindless for now!
+  assert(desc.bindless);
   if (desc.bindless) {
     createInfo.flags = VK_DESCRIPTOR_SET_LAYOUT_CREATE_UPDATE_AFTER_BIND_POOL_BIT;
 
     // 允许每个 Binding 中没有被 Shader 实际使用的 Descriptor 保持未初始化
     // 必须已经启用 descriptorBindingPartiallyBound 功能
-    std::vector<VkDescriptorBindingFlags> bindingFlags(bindings.size(), VK_DESCRIPTOR_BINDING_PARTIALLY_BOUND_BIT);
-
+    bindingFlags.resize(bindings.size(), VK_DESCRIPTOR_BINDING_PARTIALLY_BOUND_BIT);
     for (size_t i = 0; i < bindings.size(); ++i) {
       bindingFlags[i] |= VK_DESCRIPTOR_BINDING_UPDATE_AFTER_BIND_BIT |
                          VK_DESCRIPTOR_BINDING_UPDATE_UNUSED_WHILE_PENDING_BIT |
                          VK_DESCRIPTOR_BINDING_VARIABLE_DESCRIPTOR_COUNT_BIT;
     }
-
-    VkDescriptorSetLayoutBindingFlagsCreateInfo nextInfo{
-        .sType = VK_STRUCTURE_TYPE_DESCRIPTOR_SET_LAYOUT_BINDING_FLAGS_CREATE_INFO,
-        .bindingCount = static_cast<uint32_t>(bindings.size()),
-        .pBindingFlags = bindingFlags.data(),
-    };
-
+    nextInfo.bindingCount = static_cast<uint32_t>(bindings.size());
+    nextInfo.pBindingFlags = bindingFlags.data();
     createInfo.pNext = &nextInfo;
   }
 

@@ -115,7 +115,7 @@ void StagingManager::uploadImage(pd::HwTextureHandle handle, std::span<const std
   // update image state
   image.states[0] = transferDst;
 
-  // generate mipmap, but first transfer image to src to let mipmap can be blited from
+  // generate mipmap, but first, transfer image to src to let mipmap can be blited from
   if (image.mipLevels > 1) {
     assert(false);
     const ImageState transferSrc{
@@ -127,7 +127,7 @@ void StagingManager::uploadImage(pd::HwTextureHandle handle, std::span<const std
     mDevice.addImageBarrier(image, mCmdBuffer, image.states[0], transferSrc);
     image.states[0] = transferSrc;
 
-    // todo
+    // todo: blit image, add barriers
   }
 
   const ImageState shaderRead{
