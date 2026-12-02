@@ -257,9 +257,44 @@ pd::HwBindingGroupHandle ResourceRegistry::createBindingGroup(const pd::BindingG
   mBindingGroups.emplace(newId, slot);
   setObjectName(vkDevice, VK_OBJECT_TYPE_DESCRIPTOR_SET, dsSet, desc.debugName);
 
-  // todo: update bindings
+  // update bindings
   for (const auto& resource : desc.resources) {
-    // slot.resource.update(vkDevice, resource);
+    VkWriteDescriptorSet writes{
+        .sType = VK_STRUCTURE_TYPE_WRITE_DESCRIPTOR_SET,
+        .dstSet = slot.resource.handle,
+        .dstBinding = resource.bindingSlot,
+        .dstArrayElement = 0,
+        .descriptorCount = 1,
+    };
+    auto bindingType = util::toVkDescriptorBindingType(resource.resourceBindingType);
+    switch (bindingType) {
+      case VK_DESCRIPTOR_TYPE_COMBINED_IMAGE_SAMPLER: {
+        auto imageBinding = resource.resourceBinding.image;
+        auto image = getResource(imageBinding.texture);
+        assert(image);
+        VkDescriptorImageInfo imageInfo {
+            .imageLayout= VK_IMAGE_LAYOUT_SHADER_READ_ONLY_OPTIMAL,
+            .imageView = image.
+            .sampler = 
+        };
+        writes.pImageInfo = ;
+        break;
+      }
+      case VK_DESCRIPTOR_TYPE_STORAGE_IMAGE: {
+        break;
+      }
+      case VK_DESCRIPTOR_TYPE_UNIFORM_BUFFER: {
+        break;
+      }
+      case VK_DESCRIPTOR_TYPE_STORAGE_BUFFER: {
+        break;
+      }
+      default: {
+        assert(false);
+      }
+    }
+
+    vkUpdateDescriptorSets(vkDevice, 1, &writes, 0, 0);
   }
 
   return {.data = {

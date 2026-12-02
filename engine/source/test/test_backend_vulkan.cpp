@@ -86,6 +86,20 @@ TEST_CASE("core_render_cmds", "backend_vulkan") {  // skip
   });
   REQUIRE(layout);
 
+  backend.createBindingGroup({
+      .debugName = "binding group 1",
+      .layout = setLayout,
+      .resources = {
+        BindGroupResource{
+            .bindingSlot = 0,
+            .resourceBindingType = ResourceBindingType::SampledImage,
+            .resourceBinding = ImageBinding{.texture = },
+        },
+
+      },
+      .maxArrayLength = 16,
+  });
+
   GraphicsPipelineCreateDesc pipelineDesc{
       .debugName = "pyramid",
       .layout = layout,
@@ -215,6 +229,7 @@ TEST_CASE("core_render_cmds", "backend_vulkan") {  // skip
     recorder.addCmd(BindPipelineArgs{
         .pipeline = pipeline,
     });
+    recorder.addCmd(setBindingGroupArgs{.bindingGroup = });
     recorder.addCmd(BindGeometryArgs{
         .vertexBuffer = vertexBuffer,
         .indexBuffer = indexBuffer,

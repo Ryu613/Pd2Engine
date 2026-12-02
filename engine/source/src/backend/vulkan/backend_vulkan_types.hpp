@@ -206,6 +206,36 @@ inline VkDescriptorBindingFlags toVkDescriptorBindingFlag(pd::ResourceBindingFla
   return {};
 }
 
+inline VkDescriptorBindingFlags toVkDescriptorBindingType(pd::ResourceBindingType type) noexcept {
+  switch (type) {
+    using enum pd::ResourceBindingType;
+    case Sampler:
+      return VK_DESCRIPTOR_TYPE_SAMPLER;
+    case CombinedImageSampler:
+      return VK_DESCRIPTOR_TYPE_COMBINED_IMAGE_SAMPLER;
+    case SampledImage:
+      return VK_DESCRIPTOR_TYPE_SAMPLED_IMAGE;
+    case StorageImage:
+      return VK_DESCRIPTOR_TYPE_STORAGE_IMAGE;
+    case UniformTexelBuffer:
+      return VK_DESCRIPTOR_TYPE_UNIFORM_TEXEL_BUFFER;
+    case StorageTexelBuffer:
+      return VK_DESCRIPTOR_TYPE_STORAGE_TEXEL_BUFFER;
+    case UniformBuffer:
+      return VK_DESCRIPTOR_TYPE_UNIFORM_BUFFER;
+    case StorageBuffer:
+      return VK_DESCRIPTOR_TYPE_STORAGE_BUFFER;
+    case DynamicUniformBuffer:
+      return VK_DESCRIPTOR_TYPE_UNIFORM_BUFFER_DYNAMIC;
+    case DynamicStorageBuffer:
+      return VK_DESCRIPTOR_TYPE_STORAGE_BUFFER_DYNAMIC;
+    case InputAttachment:
+      return VK_DESCRIPTOR_TYPE_INPUT_ATTACHMENT;
+  }
+  PD_ASSERT_MSG(false, "descriptor binding type not supported!");
+  return VK_DESCRIPTOR_TYPE_MAX_ENUM;
+}
+
 inline VkDescriptorBindingFlags toVkDescriptorBindingFlagBits(std::span<const pd::ResourceBindingFlag> flags) {
   return toVkFlags<VkDescriptorBindingFlags>(flags,
                                              [](pd::ResourceBindingFlag f) { return toVkDescriptorBindingFlag(f); });

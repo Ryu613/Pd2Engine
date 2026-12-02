@@ -77,6 +77,7 @@ struct BindPipelineArgs {
   static constexpr CmdType type = CmdType::BindPipeline;
 
   HwGraphicsPipelineHandle pipeline;
+  
 };
 
 struct DrawIndexedArgs {
@@ -228,13 +229,19 @@ struct ImageBinding {
   HwTextureHandle texture;
 };
 
+struct BufferBinding {
+  HwBufferHandle buffer;
+};
+
 struct BindGroupResource {
   u32 bindingSlot;
   ResourceBindingType resourceBindingType;
   union ResourceBinding {
     ImageBinding image;
+    BufferBinding buffer;
   };
   ResourceBinding resourceBinding;
+  u32 count = 0;
 };
 struct BindingGroupCreateDesc {
   std::string_view debugName;
