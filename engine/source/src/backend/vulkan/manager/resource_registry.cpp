@@ -269,15 +269,15 @@ pd::HwBindingGroupHandle ResourceRegistry::createBindingGroup(const pd::BindingG
     auto bindingType = util::toVkDescriptorBindingType(resource.resourceBindingType);
     switch (bindingType) {
       case VK_DESCRIPTOR_TYPE_COMBINED_IMAGE_SAMPLER: {
-        auto imageBinding = resource.resourceBinding.image;
-        auto image = getResource(imageBinding.texture);
-        assert(image);
-        VkDescriptorImageInfo imageInfo {
-            .imageLayout= VK_IMAGE_LAYOUT_SHADER_READ_ONLY_OPTIMAL,
-            .imageView = image.
-            .sampler = 
-        };
-        writes.pImageInfo = ;
+        // auto imageBinding = resource.resourceBinding.image;
+        // auto image = getResource(imageBinding.texture);
+        // assert(image);
+        // VkDescriptorImageInfo imageInfo {
+        //     .imageLayout= VK_IMAGE_LAYOUT_SHADER_READ_ONLY_OPTIMAL,
+        //     .imageView = image.
+        //     .sampler = 
+        // };
+        // writes.pImageInfo = ;
         break;
       }
       case VK_DESCRIPTOR_TYPE_STORAGE_IMAGE: {
